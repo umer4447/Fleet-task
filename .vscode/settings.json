@@ -1,0 +1,9 @@
+{
+  // The Tailwind (v4) + Next.js project lives in ./frontend, not at the repo root.
+  // Tell Tailwind CSS IntelliSense that the CSS entry (which `@import`s tailwindcss)
+  // is frontend/app/globals.css so it resolves the `tailwindcss` package from
+  // frontend/node_modules and only lints files under frontend/.
+  "tailwindCSS.experimental.configFile": {
+    "frontend/app/globals.css": "frontend/**"
+  }
+}
