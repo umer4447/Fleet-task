@@ -3,6 +3,10 @@
 > **Solution notes (candidate submission).** The implemented solution is documented
 > here; the original challenge brief follows under [Original challenge brief](#original-challenge-brief).
 
+📹 **[Watch the demo (Loom)](https://www.loom.com/share/df538ee2ba5240468807cdd1dd8d3459)** — frontend working end-to-end against the backend (search → detail → login → create/edit).
+
+**Demo login:** `demo` / `demo12345` (seeded superuser — works for the frontend login, JWT, and Django admin at `/admin`; created by `python manage.py seed_fleet`).
+
 ## Stack
 
 - **Backend** — Django 5.2 + Django REST Framework, SQLite, `django-filter`, `djangorestframework-simplejwt`. App code lives in `backend/fleet/`.
@@ -47,18 +51,18 @@ lock in the performance characteristics.
 
 ## Endpoints
 
-| Purpose | Endpoint |
-| --- | --- |
-| CRUD | `/api/offices/`, `/api/vehicles/`, `/api/mechanics/`, `/api/maintenance-records/` |
-| Office summary | `GET /api/offices/summary/` |
-| Vehicle search | `GET /api/vehicles/?office=&active=&make=&model=&maintenance_after=&maintenance_before=&mechanic_certification_number=` |
-| Vehicle detail | `GET /api/vehicles/{id}/` |
-| Maintenance history | `GET /api/vehicles/{id}/maintenance-history/` |
-| Assign office | `POST /api/vehicles/{id}/assign/` body `{"office": <id>}` |
-| Mechanic workload | `GET /api/mechanics/workload/` |
-| Vehicles needing maintenance | `GET /api/vehicles/needing-maintenance/` |
-| Duplicate check | `GET /api/vehicles/check-duplicate/?vin=&license_plate=` |
-| JWT | `POST /api/auth/token/`, `POST /api/auth/token/refresh/` |
+| Purpose                      | Endpoint                                                                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| CRUD                         | `/api/offices/`, `/api/vehicles/`, `/api/mechanics/`, `/api/maintenance-records/`                                       |
+| Office summary               | `GET /api/offices/summary/`                                                                                             |
+| Vehicle search               | `GET /api/vehicles/?office=&active=&make=&model=&maintenance_after=&maintenance_before=&mechanic_certification_number=` |
+| Vehicle detail               | `GET /api/vehicles/{id}/`                                                                                               |
+| Maintenance history          | `GET /api/vehicles/{id}/maintenance-history/`                                                                           |
+| Assign office                | `POST /api/vehicles/{id}/assign/` body `{"office": <id>}`                                                               |
+| Mechanic workload            | `GET /api/mechanics/workload/`                                                                                          |
+| Vehicles needing maintenance | `GET /api/vehicles/needing-maintenance/`                                                                                |
+| Duplicate check              | `GET /api/vehicles/check-duplicate/?vin=&license_plate=`                                                                |
+| JWT                          | `POST /api/auth/token/`, `POST /api/auth/token/refresh/`                                                                |
 
 ## Authentication (bonus)
 
@@ -112,11 +116,6 @@ delete/reassign controls once you are logged in.
 - The frontend uses plain MUI `Table` + controlled forms (no data-grid or form library)
   to avoid extra dependencies.
 - The seeded demo user is a superuser for convenience.
-
-## Demo video
-
-The brief asks for a ≤2-minute screen recording of the frontend working end-to-end. Run
-both servers as above and record a walkthrough (search → detail → login → create/edit).
 
 ---
 
